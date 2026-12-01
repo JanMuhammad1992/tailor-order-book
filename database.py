@@ -59,6 +59,27 @@ def add_customer(name, phone, address):
     conn.close()
     return customer_id
 
+def get_customers():
+    conn = connect()
+    cur = conn.cursor()
+    cur.execute("SELECT id, name, phone FROM customers ORDER BY name")
+    rows = cur.fetchall()
+    conn.close()
+    return rows
+
+
+def save_measurement(customer_id, qameez, shalwar, kurta, coat):
+    conn = connect()
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO measurements (customer_id, qameez, shalwar, kurta, coat) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (customer_id, qameez, shalwar, kurta, coat),
+    )
+    conn.commit()
+    conn.close()
+
 if __name__ == "__main__":
     create_tables()
     print("Database aur tables ban gaye!")
+

@@ -20,7 +20,7 @@ tk.Label(root, text="Tailor Order Book", font=("Arial", 22, "bold"),
 
 buttons = [
     ("Add Customer", lambda: screens.open_add_customer(root)),
-    ("Measurement", coming_soon),
+    ("Measurement", lambda: screens.open_measurement(root)),
     ("New Order", coming_soon),
     ("Order List", coming_soon),
     ("Search", coming_soon),
