@@ -47,7 +47,17 @@ def create_tables():
 
     conn.commit()
     conn.close()
-
+def add_customer(name, phone, address):
+    conn = connect()
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO customers (name, phone, address) VALUES (?, ?, ?)",
+        (name, phone, address),
+    )
+    conn.commit()
+    customer_id = cur.lastrowid
+    conn.close()
+    return customer_id
 
 if __name__ == "__main__":
     create_tables()
